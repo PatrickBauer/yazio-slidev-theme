@@ -1,7 +1,7 @@
 ---
 theme: default
-title: YAZIO Slidev Theme
-info: A reusable YAZIO-branded starter for Slidev decks
+title: Yazio Slidev Theme
+info: A reusable Yazio-branded starter for Slidev decks
 fonts:
   sans: Noto Sans
   weights: '400,600,700,800,900'
@@ -14,7 +14,7 @@ layout: cover
 class: cover
 ---
 
-# YAZIO Slidev Theme
+# Yazio Slidev Theme
 
 <div class="subtitle">A branded starter deck. Copy it, edit slides.md, present.</div>
 

@@ -1,5 +1,5 @@
 <!--
-  Global header shown on every slide: YAZIO logo (left) + a small badge (right).
+  Global header shown on every slide: Yazio logo (left) + a small badge (right).
   Slidev auto-loads a root-level `global-top.vue` on top of all slides.
   To change or remove the badge, edit / delete the `.yz-badge` div below.
 -->

@@ -1,5 +1,5 @@
 /* ============================================================
-   YAZIO Slidev theme
+   Yazio Slidev theme
    Drop-in styling on top of Slidev's default theme.
    Slide "types" are chosen per slide via `class:` in frontmatter:
      class: cover       -> centered title slide
@@ -8,7 +8,7 @@
      (no class)         -> standard top-aligned content
    ============================================================ */
 
-/* ---- YAZIO brand tokens ---- */
+/* ---- Yazio brand tokens ---- */
 :root {
   --yz-cream: #fdfcef;
   --yz-card: #f3f2ea;

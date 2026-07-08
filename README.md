@@ -1,6 +1,6 @@
-# YAZIO Slidev Theme
+# Yazio Slidev Theme
 
-A reusable, YAZIO-branded starter for [Slidev](https://sli.dev) decks. Clone it, edit `slides.md`, and you have an on-brand presentation in minutes. `slides.md` doubles as a live cheat-sheet: every slide type and layout helper is demoed inside it.
+A reusable, Yazio-branded starter for [Slidev](https://sli.dev) decks. Clone it, edit `slides.md`, and you have an on-brand presentation in minutes. `slides.md` doubles as a live cheat-sheet: every slide type and layout helper is demoed inside it.
 
 Not a developer? Use the **`/create-yazio-slides`** skill in Claude Code (Code tab, pick a folder, turn on Auto mode) and it will install what's needed, set this theme up, and build a starter deck for you.
 
@@ -25,7 +25,7 @@ npm run export   # PDF (installs playwright-chromium on first run)
 | File | What it is |
 |---|---|
 | `slides.md` | Your deck. Content + speaker notes. Also demoes every layout. |
-| `styles/index.css` | The YAZIO theme: brand colors, slide types, layout helpers. |
+| `styles/index.css` | The Yazio theme: brand colors, slide types, layout helpers. |
 | `global-top.vue` | Logo + badge shown on every slide. Edit the badge text here. |
 | `public/` | Images for slides (referenced as `/name.ext`). |
 
