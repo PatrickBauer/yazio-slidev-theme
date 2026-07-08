@@ -2,44 +2,38 @@
 
 You don't need to know Slidev, Node, or git. Just:
 
-1. Install **Claude Code** (see the Lunch & Learn post) and open it in a folder where you want your presentation to live.
-2. Copy **everything in the grey box below** and paste it as your first message to Claude Code.
-3. Follow along. It sets everything up, opens the slides in your browser, and explains how it works.
+1. Install **Claude Code** (see the Lunch & Learn post) and open it in the folder where you want your presentation to live. Turning on **Auto mode** lets it run the setup without stopping to ask at every step.
+2. Copy **everything in the grey box below** and paste it as your first message.
+3. It sets everything up, then tells you how to open your slides and what to do next.
 
 ---
 
 ```
 I want to build a presentation using the YAZIO Slidev theme. I'm not a developer, so please
-handle the setup and explain each step in plain language as you go.
+handle the whole setup yourself and don't ask me to run any commands.
 
-Please do the following:
+Do this:
 
-1. Clone the theme repo into a new folder here:
-   https://github.com/PLACEHOLDER_OWNER/yazio-slidev-theme
-   (If git isn't available, download it as a ZIP from that URL instead and unzip it.)
+1. Create a folder called "my-presentation" here and set the theme up inside it by cloning
+   https://github.com/PatrickBauer/yazio-slidev-theme
+   (If git isn't available, download that repo as a ZIP and unzip it into the folder instead.)
 
-2. Enter the folder and install dependencies with `npm install`.
+2. Run `npm install` inside the folder.
 
-3. Start the dev server (`npm run dev`) and open the presentation in my browser so I can see it live.
-   The demo slides.md already shows every layout, so I have examples to copy.
+3. Start the dev server with `npm run dev`.
 
-4. Give me a short, friendly explanation of how this works:
-   - that I write my slides in `slides.md`, and it hot-reloads as I save
-   - how `---` separates slides and how `class:` picks a slide type (cover, separator, vcenter)
-   - the layout helpers I'll actually use: `.cols-2/3/4`, `.box`, `.lead`, `.meta`, and `.shot` for screenshots
-   - where the YAZIO branding lives (`styles/index.css` and `global-top.vue`) and confirm it's already applied
-   - how to add an image: drop it in `public/` and reference it with `:src="'/file.png'"`
+4. Once it's running, give me a short, friendly overview that includes:
+   - The exact local link where I can see my slides (for example http://localhost:3030), and a note
+     that they update live as they change.
+   - That you can export the deck to a PDF for me any time I ask (via `npm run export`), so I can
+     share it on Slack.
+   - That from here I have two easy options: I can just tell you what to put on the slides and you'll
+     build them for me, or I can ask you to explain how the whole thing works so I can edit it myself.
 
-5. Then ask me what my presentation is about, and help me replace the demo slides with my own
-   content while keeping the YAZIO theme intact.
-
-Please keep the YAZIO theme (the styles and the logo header) exactly as-is unless I ask to change it.
-When you're done with steps 1-4, stop and wait for me before writing my slides.
+Keep the YAZIO theme (the styles and the logo header) exactly as-is unless I ask to change it.
+After step 4, stop and wait for me to tell you what I'd like to do next.
 ```
 
 ---
 
-**Tips**
-- When you're happy with the deck, ask Claude Code to export a PDF (`npm run export`) so you can share it on Slack.
-- Want the confidential-style badge back, or a different label? Ask Claude Code to change the badge text in `global-top.vue`.
-- Stuck? Just describe what you want in plain words. That's the whole point.
+That's it. From there, either describe your presentation and let Claude Code build it, or ask it to walk you through how Slidev and the theme work.
