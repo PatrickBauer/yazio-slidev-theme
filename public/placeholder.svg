@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder screenshot">
+  <rect width="800" height="500" rx="16" fill="#f3f2ea"/>
+  <rect x="1" y="1" width="798" height="498" rx="16" fill="none" stroke="#e0dfd4"/>
+  <circle cx="400" cy="205" r="46" fill="none" stroke="#12e4a6" stroke-width="8"/>
+  <path d="M383 205 h34 M400 188 v34" stroke="#12e4a6" stroke-width="8" stroke-linecap="round"/>
+  <text x="400" y="300" font-family="Noto Sans, ui-sans-serif, sans-serif" font-size="30" font-weight="700" fill="#55554d" text-anchor="middle">Drop a screenshot in /public</text>
+  <text x="400" y="340" font-family="Noto Sans, ui-sans-serif, sans-serif" font-size="20" font-weight="600" fill="#9a9a90" text-anchor="middle">then reference it with :src="'/your-file.png'"</text>
+</svg>

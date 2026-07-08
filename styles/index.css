@@ -1,0 +1,158 @@
+/* ============================================================
+   YAZIO Slidev theme
+   Drop-in styling on top of Slidev's default theme.
+   Slide "types" are chosen per slide via `class:` in frontmatter:
+     class: cover       -> centered title slide
+     class: separator   -> mint section divider
+     class: vcenter     -> vertically centered content
+     (no class)         -> standard top-aligned content
+   ============================================================ */
+
+/* ---- YAZIO brand tokens ---- */
+:root {
+  --yz-cream: #fdfcef;
+  --yz-card: #f3f2ea;
+  --yz-mint: #12e4a6;
+  --yz-ink: #141414;
+  --yz-muted: #55554d;
+  --yz-pill: rgba(20, 20, 20, 0.12);
+}
+
+/* Base slide look */
+.slidev-layout {
+  background-color: var(--yz-cream);
+  color: var(--yz-ink);
+  font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  padding: 5rem 4rem 3.5rem;
+}
+
+/* Vertically center sparse content slides so they don't strand at the top */
+.slidev-layout.vcenter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+.slidev-layout.vcenter h2 { margin-bottom: 0.8em; }
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-family: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  color: var(--yz-ink);
+  letter-spacing: -0.01em;
+}
+
+.slidev-layout h1 { font-size: 3.2rem; line-height: 1.05; margin-bottom: 0.4em; }
+.slidev-layout h2 { font-size: 2.1rem; margin-bottom: 0.6em; }
+
+.slidev-layout ul { margin-top: 0.4em; }
+.slidev-layout li {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  margin-bottom: 0.15em;
+}
+.slidev-layout li::marker { color: var(--yz-mint); }
+
+strong { color: var(--yz-ink); font-weight: 800; }
+a { color: #0aa87a; }
+
+/* Inline code — readable pill on the cream background */
+.slidev-layout :not(pre) > code {
+  background: rgba(18, 228, 166, 0.16);
+  color: var(--yz-ink);
+  font-weight: 700;
+  padding: 0.08em 0.4em;
+  border-radius: 6px;
+  font-size: 0.92em;
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+
+/* ---- Mint separator / section-title slides ---- */
+.slidev-layout.separator {
+  background-color: var(--yz-mint);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 4rem;
+}
+.slidev-layout.separator h1 {
+  color: var(--yz-ink);
+  font-size: 5rem;
+  line-height: 1.0;
+  max-width: 20ch;
+  margin-bottom: 0;
+}
+.slidev-layout.separator .subline {
+  color: var(--yz-ink);
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.1;
+  margin-top: 0.5rem;
+  max-width: 26ch;
+}
+.slidev-layout.separator .kicker {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.95rem;
+  opacity: 0.7;
+  margin-bottom: 0.6rem;
+}
+
+/* ---- Title / cover slide ---- */
+.slidev-layout.cover { display: flex; flex-direction: column; justify-content: center; }
+.slidev-layout.cover h1 { font-size: 4rem; }
+.slidev-layout.cover .subtitle { font-size: 1.5rem; color: var(--yz-muted); font-weight: 600; }
+
+/* ---- Column helpers ---- */
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+.cols-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+
+/* Lead line above a column block */
+.lead { font-size: 1.3rem; line-height: 1.5; margin-bottom: 1.4rem; }
+
+/* Card / box for comparisons */
+.box {
+  background: var(--yz-card);
+  border-radius: 18px;
+  padding: 1.4rem 1.6rem;
+}
+.box h3 { margin-top: 0; margin-bottom: 0.45rem; font-size: 1.4rem; }
+.box p { margin: 0.2rem 0 0; font-size: 1.05rem; line-height: 1.5; }
+.box ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.box li { font-size: 1.02rem; line-height: 1.45; margin-bottom: 0.1em; }
+.box .tag { font-size: 0.85rem; font-weight: 700; color: var(--yz-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Denser boxes for 4- and 5-up rows */
+.cols-4 .box { padding: 1.15rem 1.2rem; }
+.cols-4 .box h3 { font-size: 1.2rem; }
+.cols-4 .box p { font-size: 0.98rem; }
+.cols-5 .box { padding: 1rem 1rem; }
+.cols-5 .box h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.cols-5 .box p { font-size: 0.9rem; line-height: 1.4; }
+
+/* Spectrum axis (label row + gradient bar), e.g. faster -> more powerful */
+.axis-labels { display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: 700; color: var(--yz-muted); padding: 0 0.2rem; }
+.axis-bar { height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--yz-mint), var(--yz-ink)); margin: 0.35rem 0 1.1rem; }
+
+/* Screenshot embeds — rounded corners + soft shadow.
+   IMPORTANT: reference public/ images with a dynamic binding, e.g.
+   <img class="shot" :src="'/my-shot.png'" />  (a static src="/x.png" breaks Slidev's import guard) */
+.shot-wrap { display: flex; align-items: center; justify-content: center; }
+.shot {
+  display: block;
+  max-width: 100%;
+  max-height: 22rem;              /* rem, not vh — Slidev scales the canvas, vh over-sizes */
+  border-radius: 14px;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  box-shadow: 0 12px 32px rgba(20, 20, 20, 0.18);
+}
+
+/* Small meta note */
+.meta { color: var(--yz-muted); font-size: 1rem; font-weight: 600; }
