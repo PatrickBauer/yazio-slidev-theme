@@ -2,7 +2,7 @@
 
 A reusable, Yazio-branded starter for [Slidev](https://sli.dev) decks. Clone it, edit `slides.md`, and you have an on-brand presentation in minutes. `slides.md` doubles as a live cheat-sheet: every slide type and layout helper is demoed inside it.
 
-Not a developer? Use the **`/create-yazio-slides`** skill in Claude Code (Code tab, pick a folder, turn on Auto mode) and it will install what's needed, set this theme up, and build a starter deck for you.
+Not a developer? Use the **`/yazio-slides-slidev`** skill in Claude Code (Code tab, pick a folder, turn on Auto mode) and it will install what's needed, set this theme up, and build a starter deck for you.
 
 ## Quick start
 
