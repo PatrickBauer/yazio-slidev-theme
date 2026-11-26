@@ -43,6 +43,7 @@ npm run export   # PDF (installs playwright-chromium on first run)
 | `cover` | Centered title slide. Use `<div class="subtitle">` under the `#` heading. |
 | `separator` | Full mint section divider. Use `<div class="kicker">01</div>`, an `#` title, and `<div class="subline">`. |
 | `vcenter` | Vertically centered content. Good for sparse slides. |
+| `title` | Bold title slide: copy on the left (`.kicker` pill, `#` with `.hl`, `.subtitle`, `.pills`), a Yettie (`<img class="mascot">`) on the right. Also good as a closing slide. |
 | *(none)* | Standard top-aligned content slide. |
 
 ## Layout helpers (CSS classes)
@@ -64,6 +65,8 @@ npm run export   # PDF (installs playwright-chromium on first run)
 | `.stats` | Row of big numbers: `<div><b>18 $</b><span>label</span></div>` per number. |
 | `.steps` + `.n` | Numbered rows for takeaways; add `v-click` to reveal one by one. |
 | `.timeline` + `.ev` | Horizontal timeline; each `.ev` has `.when`, `.who`, `.what`. |
+| `.flow` + `.flow-node` / `.flow-end` / `.flow-out` | Flowchart: questions in a row, outcomes below, `<FlowArrow>` in between. See the flowchart demo slide. |
+| `.mascot` | Yettie image with a soft floor shadow; set the height in `rem`. |
 | `.code-sm` / `.code-md` | Wrap a code block to shrink it (real JSON, two panels side by side). |
 
 ## Components
@@ -73,7 +76,12 @@ Vue components in `components/` work in any slide without importing:
 | Component | What it does |
 |---|---|
 | `<Ic name="right" />` | Inline icon that sits centered in text and buttons: `left`, `right`, `down`, `play`, `again`, `stop`. Text glyphs like → or ▶ sit off-center in Yazio Sans. |
+| `<FlowArrow label="yes" />` / `<FlowArrow down label="no" />` | Labelled arrow for `.flow` charts, right or down. |
 | `<SlideVideo :src="'/video/demo.mp4'" />` | Muted video that starts from the beginning when its slide opens and pauses when you leave. A plain `autoplay` doesn't work, because Slidev mounts neighbouring slides in advance. |
+
+## Yettie
+
+The mascot lives in `public/yettie/`: `phone.png` (title, voting), `heart.png` (thanks), `sitting-sad.svg` (when something went wrong). Use `<img class="mascot" :src="'/yettie/heart.png'" />`.
 
 ## Fonts
 

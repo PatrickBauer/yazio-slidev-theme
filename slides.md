@@ -27,6 +27,25 @@ This deck is both a template and a live cheat-sheet: each slide shows a layout y
 
 ---
 layout: default
+class: title
+---
+
+<div>
+  <div class="kicker">Team · Session 01</div>
+  <h1>A title with<br><span class="hl">a highlight</span></h1>
+  <p class="subtitle">class: title, copy on the left,<br>a Yettie on the right</p>
+  <div class="pills">
+    <span class="pill dark">Thu, Nov 26</span>
+    <span class="pill">Your Name</span>
+  </div>
+</div>
+
+<img class="mascot" :src="'/yettie/phone.png'" alt="Yettie on a phone" />
+
+<!-- class: title is the bolder title slide. .kicker = dark pill on top, .hl in the h1 marks the key words, .subtitle and .pills below. Swap the image for any file in public/yettie/. -->
+
+---
+layout: default
 class: separator
 ---
 
@@ -271,14 +290,69 @@ class: vcenter
 <!-- .timeline with one .ev per point: .when (small label), .who (title), .what (detail). -->
 
 ---
-layout: cover
-class: cover
+layout: default
+class: vcenter
 ---
 
-# Thank you
+## A flowchart
 
-<div class="subtitle">Now edit slides.md and make it yours.</div>
+<div class="flow" style="margin-top:1rem">
+  <div class="flow-node">Is the answer a fixed list?</div>
+  <FlowArrow label="yes" />
+  <div class="flow-node">Does it need math or lookups?</div>
+  <FlowArrow label="no" />
+  <div class="flow-node">Lots of labels and it really matters?</div>
+  <FlowArrow label="no" />
+  <div class="flow-end">Do it ✓</div>
 
-<div class="meta" style="margin-top:2rem">See README.md for the full class reference.</div>
+  <FlowArrow down label="no" />
+  <div></div>
+  <FlowArrow down label="yes" />
+  <div></div>
+  <FlowArrow down label="yes" />
+  <div></div>
+  <div></div>
 
-<!-- Closing cover slide. -->
+  <div class="flow-out warn">Option A<small>a short reason</small></div>
+  <div></div>
+  <div class="flow-out">Option B<small>a short reason</small></div>
+  <div></div>
+  <div class="flow-out mint">Option C<small>a short reason</small></div>
+  <div></div>
+  <div></div>
+</div>
+
+<!-- .flow is a grid: row 1 = .flow-node boxes with <FlowArrow label="…" /> between them and a mint .flow-end; row 2 = <FlowArrow down /> under each node (empty <div></div> elsewhere); row 3 = .flow-out results (.warn = red, .mint = mint outline). For 3 boxes set style="--flow-cols: 1fr 3.2rem 1fr 3.2rem 1fr". -->
+
+---
+layout: default
+class: vcenter
+---
+
+## Yettie, our mascot
+
+<div class="cols-3" style="align-items:end; justify-items:center">
+<img class="mascot" style="height:13rem" :src="'/yettie/phone.png'" alt="Yettie on a phone" />
+<img class="mascot" style="height:13rem" :src="'/yettie/heart.png'" alt="Yettie hugging a heart" />
+<img class="mascot" style="height:13rem" :src="'/yettie/sitting-sad.svg'" alt="Yettie sitting, sad" />
+</div>
+
+<div class="cols-3 meta" style="text-align:center; margin-top:1rem">
+<span>/yettie/phone.png</span><span>/yettie/heart.png</span><span>/yettie/sitting-sad.svg</span>
+</div>
+
+<!-- Yettie images live in public/yettie/. Use <img class="mascot" :src="'/yettie/heart.png'" />, set the height in rem. phone = title/voting, heart = thanks, sitting-sad = when something went wrong. -->
+
+---
+layout: default
+class: title
+---
+
+<div>
+  <h1>Thank <span class="hl">you</span></h1>
+  <p class="subtitle">Now edit slides.md and make it yours.<br>See README.md for the full class reference.</p>
+</div>
+
+<img class="mascot" :src="'/yettie/heart.png'" alt="Yettie hugging a big heart" />
+
+<!-- Closing slide: class: title with the heart Yettie. -->
