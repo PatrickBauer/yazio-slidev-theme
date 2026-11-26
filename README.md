@@ -56,6 +56,28 @@ npm run export   # PDF (installs playwright-chromium on first run)
 | `.meta` | Muted small note, often at the bottom of a slide. |
 | `.axis-labels` + `.axis-bar` | A labelled gradient line for a spectrum / scale. |
 | `.shot-wrap` + `.shot` | Framed screenshot (rounded corners, border, shadow). |
+| `.hl` | Mint marker behind a word, also inside headings. |
+| `.pill` (`.mint`, `.dark`) + `.pills` | Chunky label with an ink border and hard shadow; `.pills` lines several up. |
+| `.card` (`.mint`) | Chunky white card, the bold counterpart to `.box`. |
+| `.ink` | Dark card; `**bold**` turns mint inside. |
+| `.quote` + `.src` | Big statement in Yazio Sans with a small source line. |
+| `.stats` | Row of big numbers: `<div><b>18 $</b><span>label</span></div>` per number. |
+| `.steps` + `.n` | Numbered rows for takeaways; add `v-click` to reveal one by one. |
+| `.timeline` + `.ev` | Horizontal timeline; each `.ev` has `.when`, `.who`, `.what`. |
+| `.code-sm` / `.code-md` | Wrap a code block to shrink it (real JSON, two panels side by side). |
+
+## Components
+
+Vue components in `components/` work in any slide without importing:
+
+| Component | What it does |
+|---|---|
+| `<Ic name="right" />` | Inline icon that sits centered in text and buttons: `left`, `right`, `down`, `play`, `again`, `stop`. Text glyphs like → or ▶ sit off-center in Yazio Sans. |
+| `<SlideVideo :src="'/video/demo.mp4'" />` | Muted video that starts from the beginning when its slide opens and pauses when you leave. A plain `autoplay` doesn't work, because Slidev mounts neighbouring slides in advance. |
+
+## Fonts
+
+Headings use **Yazio Sans** (loaded from Yazio's CDN, Bold only), body text uses Noto Sans, like yazio.com. Without internet the headings fall back to Noto Sans.
 
 ## Images
 
@@ -71,6 +93,6 @@ Use `:src="'/x.png'"`, not `src="/x.png"`. A static `src` trips Slidev's import 
 
 - Colors live as CSS variables in `:root` at the top of `styles/index.css`.
 - The header logo and badge are in `global-top.vue`. Change the badge text (or delete the `.yz-badge` div) there.
-- Fonts are set in the frontmatter at the top of `slides.md`.
+- The body font is set in the frontmatter at the top of `slides.md`; the heading font is `--yz-display` in `styles/index.css`.
 
 Built with Slidev (Vue 3 + Vite + UnoCSS).
