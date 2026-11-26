@@ -294,6 +294,90 @@ layout: default
 class: vcenter
 ---
 
+## Bars and zones
+
+<div class="cols-2" style="align-items:center">
+<div class="bars">
+  <div class="win" style="--p:0.94"><span>Yes</span><i></i><b>94%</b></div>
+  <div style="--p:0.04"><span>No</span><i></i><b>4%</b></div>
+  <div style="--p:0.02"><span>Maybe</span><i></i><b>2%</b></div>
+</div>
+<div>
+  <div class="zones" style="--zones: 30fr 60fr 10fr">
+    <div class="red">ignore</div>
+    <div class="yellow">a human checks</div>
+    <div class="mint">automatic</div>
+  </div>
+  <div class="zones-axis"><span style="--at:0%">0.0</span><span style="--at:30%">0.3</span><span style="--at:90%">0.9</span><span style="--at:100%">1.0</span></div>
+</div>
+</div>
+
+<!-- .bars: one row per option, --p from 0 to 1, .win makes the bar mint. Wider labels: style="--bars-label: 12rem" on .bars. .zones: widths via --zones, colors .red / .yellow / .mint; .zones-axis puts labels at --at. -->
+
+---
+layout: default
+class: vcenter
+---
+
+## Comparison rows
+
+<div class="rows" style="--cols: 14rem 6rem 6rem 1fr">
+  <div class="hd"><span>Option</span><span>speed</span><span>cost</span><span>note</span></div>
+  <div><b>Big model</b><span class="num">1×</span><span class="num">1×</span><small>the baseline</small></div>
+  <div class="mint"><b>Small model</b><span class="num">9×</span><span class="num">80×</span><small>the one we picked</small></div>
+  <div><b>Own model</b><span class="num">20×</span><span class="num">200×</span><small>needs training data</small></div>
+</div>
+
+<!-- .rows: a friendlier table. Column widths via --cols, .hd = header row, .mint highlights a row, .num = big number, small = muted note. -->
+
+---
+layout: default
+class: vcenter
+---
+
+<div class="pile">
+  <span>Is this review a bug report?</span>
+  <span>Which team owns this ticket?</span>
+  <span class="mint">Barcode or plate photo?</span>
+  <span>How urgent is this mail?</span>
+  <span>Is the user angry?</span>
+  <span>Is this a refund request?</span>
+  <span>Which language is this?</span>
+  <span class="mint">Spam or real feedback?</span>
+  <span>Breakfast, lunch or dinner?</span>
+</div>
+
+<!-- .pile: a loose pile of tilted chips, good for "so many questions" or a brainstorm. Tilts repeat every 5 chips; .mint highlights a few. A slide without a title works well here. -->
+
+---
+layout: default
+class: vcenter
+---
+
+## QR codes and a live hand count
+
+<div class="cols-2" style="align-items:center">
+<div>
+
+<QrCode url="https://github.com/PatrickBauer/yazio-slidev-theme" title="This theme on GitHub" />
+
+<div class="meta" style="margin-top:1.2rem">Any URL works: a survey, a doc, a repo.</div>
+
+</div>
+<div>
+
+<HandCount id="demo" :options="['Yes', 'No', 'Not sure']" />
+
+</div>
+</div>
+
+<!-- <QrCode url="…" title="…" /> renders a QR code card (sub="url" shows the short URL, :bare="true" only the code). <HandCount> counts raised hands per click and stays in sync between presenter view and main window, see composables/useSynced.ts. -->
+
+---
+layout: default
+class: vcenter
+---
+
 ## A flowchart
 
 <div class="flow" style="margin-top:1rem">

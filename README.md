@@ -66,6 +66,10 @@ npm run export   # PDF (installs playwright-chromium on first run)
 | `.steps` + `.n` | Numbered rows for takeaways; add `v-click` to reveal one by one. |
 | `.timeline` + `.ev` | Horizontal timeline; each `.ev` has `.when`, `.who`, `.what`. |
 | `.flow` + `.flow-node` / `.flow-end` / `.flow-out` | Flowchart: questions in a row, outcomes below, `<FlowArrow>` in between. See the flowchart demo slide. |
+| `.bars` | Horizontal bars, one row per option: `<div style="--p:0.94"><span>Yes</span><i></i><b>94%</b></div>`; `.win` = mint. |
+| `.zones` + `.zones-axis` | A scale split into colored zones (`.red`, `.yellow`, `.mint`, widths via `--zones`), labels placed with `--at`. |
+| `.rows` | A friendlier table: column widths via `--cols`, `.hd` header, `.mint` highlighted row, `.num` big number. |
+| `.pile` | Loose pile of tilted chips (`<span>`s, `.mint` for highlights), like a brainstorm board. |
 | `.mascot` | Yettie image with a soft floor shadow; set the height in `rem`. |
 | `.code-sm` / `.code-md` | Wrap a code block to shrink it (real JSON, two panels side by side). |
 
@@ -77,7 +81,24 @@ Vue components in `components/` work in any slide without importing:
 |---|---|
 | `<Ic name="right" />` | Inline icon that sits centered in text and buttons: `left`, `right`, `down`, `play`, `again`, `stop`. Text glyphs like → or ▶ sit off-center in Yazio Sans. |
 | `<FlowArrow label="yes" />` / `<FlowArrow down label="no" />` | Labelled arrow for `.flow` charts, right or down. |
+| `<QrCode url="…" title="…" />` | QR code card for any link; `sub="url"` (default) shows the short URL, `:bare="true"` only the code. |
+| `<HandCount id="q1" :options="['Yes','No']" />` | Count raised hands by clicking; synced between presenter view and main window. |
 | `<SlideVideo :src="'/video/demo.mp4'" />` | Muted video that starts from the beginning when its slide opens and pauses when you leave. A plain `autoplay` doesn't work, because Slidev mounts neighbouring slides in advance. |
+
+## Interactive components and the presenter view
+
+Slidev syncs slides and clicks between the presenter view and the main window, but **not** the state inside your own Vue components. A demo button clicked in the presenter view only runs there; the audience sees nothing. For anything a click changes, use `useSynced` from `composables/useSynced.ts` instead of `ref()`:
+
+```ts
+import { useSynced } from '../composables/useSynced'
+const state = useSynced('my-demo', { step: 0, result: null })
+```
+
+It syncs every window of the same browser (presenter view in one, main view in the other). For API calls or timers, run the work only in the window that was clicked and write the result into the synced state. `HandCount.vue` is a small example to copy.
+
+## Speaker notes
+
+Notes go in `<!-- … -->` under each slide. What worked well in practice: a time budget on the first line (`⏱ 1:00`), short bullets instead of sentences, and `**[click]**` where the next reveal or demo click happens.
 
 ## Yettie
 

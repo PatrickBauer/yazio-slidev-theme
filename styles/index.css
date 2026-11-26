@@ -269,3 +269,47 @@ a { color: #0aa87a; }
 .flow-out small { display: block; font-weight: 600; font-size: 0.8rem; margin-top: 0.25rem; line-height: 1.3; color: var(--yz-muted); }
 .flow-out.warn { background: #ffd6d1; }
 .flow-out.mint { background: #fff; border: 2px solid var(--yz-mint); }
+
+/* ============================================================
+   Bars, zones, comparison rows, pile
+   ============================================================ */
+
+/* Horizontal bars: <div class="bars"><div style="--p:0.94"><span>Yes</span><i></i><b>94%</b></div>…</div>
+   --p is 0..1. Add class="win" to a row to make its bar mint. */
+.bars { display: flex; flex-direction: column; gap: 0.5rem; }
+.bars > div { display: grid; grid-template-columns: var(--bars-label, 8rem) 1fr 3.4rem; align-items: center; gap: 0.8rem; font-size: 1.05rem; font-weight: 600; }
+.bars i { display: block; height: 0.9rem; border-radius: 999px; background: linear-gradient(90deg, #c9c8bd calc(var(--p, 0) * 100%), var(--yz-pill) 0); }
+.bars .win i { background: linear-gradient(90deg, var(--yz-mint) calc(var(--p, 0) * 100%), var(--yz-pill) 0); }
+.bars .win { font-weight: 800; }
+.bars b { font-family: ui-monospace, Menlo, monospace; font-weight: 700; text-align: right; }
+
+/* Zones on a scale: <div class="zones" style="--zones: 30fr 60fr 10fr"><div class="red">…</div><div class="yellow">…</div><div class="mint">…</div></div>
+   plus an optional axis: <div class="zones-axis"><span style="--at:0%">0</span><span style="--at:30%">0.3</span>…</div> */
+.zones { display: grid; grid-template-columns: var(--zones, 1fr 1fr 1fr); height: 3.2rem; border-radius: 14px; overflow: hidden; border: 2px solid var(--yz-ink); }
+.zones > div { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; text-align: center; padding: 0 0.3rem; line-height: 1.1; background: var(--yz-card); }
+.zones .red { background: #f0d9d6; }
+.zones .yellow { background: #fff2c6; }
+.zones .mint { background: var(--yz-mint); }
+.zones-axis { position: relative; height: 1.4rem; margin-top: 0.3rem; font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; font-weight: 700; color: var(--yz-muted); }
+.zones-axis span { position: absolute; left: var(--at); transform: translateX(-50%); }
+.zones-axis span:first-child { transform: none; }
+.zones-axis span:last-child { transform: translateX(-100%); }
+
+/* Comparison rows, a friendlier table: <div class="rows" style="--cols: 14rem 6rem 6rem 1fr">
+   <div class="hd">…</div> header, <div>…</div> rows, class="mint" highlights one. .num = big number cell */
+.rows { display: flex; flex-direction: column; gap: 0.35rem; }
+.rows > div { display: grid; grid-template-columns: var(--cols, repeat(4, 1fr)); align-items: center; gap: 0.8rem; background: var(--yz-card); border-radius: 12px; padding: 0.55rem 1rem; font-size: 1rem; }
+.rows > .hd { background: none; padding-top: 0; padding-bottom: 0; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--yz-muted); }
+.rows > .mint { background: var(--yz-mint); border: 2px solid var(--yz-ink); }
+.rows .num { font-family: ui-monospace, Menlo, monospace; font-size: 1.35rem; font-weight: 900; }
+.rows small { font-size: 0.8rem; color: var(--yz-muted); font-weight: 600; }
+.rows > .mint small { color: var(--yz-ink); }
+
+/* Pile of tilted chips, like a brainstorm board: <div class="pile"><span>…</span><span class="mint">…</span>…</div> */
+.pile { display: flex; flex-wrap: wrap; gap: 1.3rem 1rem; justify-content: center; max-width: 52rem; margin: 0 auto; }
+.pile > span { background: #fff; border: 2px solid var(--yz-ink); border-radius: 999px; padding: 0.4rem 0.9rem; font-weight: 700; font-size: 1.05rem; box-shadow: 0 3px 0 var(--yz-ink); transform: rotate(-2deg); }
+.pile > span.mint { background: var(--yz-mint); }
+.pile > span:nth-child(5n+2) { transform: rotate(1.5deg); }
+.pile > span:nth-child(5n+3) { transform: rotate(-1deg); }
+.pile > span:nth-child(5n+4) { transform: rotate(2.5deg); }
+.pile > span:nth-child(5n+5) { transform: rotate(-2.5deg); }

@@ -10,6 +10,7 @@
   "dependencies": {
     "@slidev/cli": "latest",
     "@slidev/theme-default": "latest",
+    "qrcode": "^1.5.4",
     "vue": "latest"
   }
 }
